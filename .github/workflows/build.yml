@@ -37,6 +37,7 @@ jobs:
           python3 -m pip install --user buildozer cython==0.29.33
 
       - name: Build APK
+        working-directory: Digibound
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           buildozer android debug
@@ -45,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Digibound-APK
-          path: bin/*.apk
+          path: Digibound/bin/*.apk
