@@ -5,45 +5,63 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install system dependencies
         run: |
-          sudo apt update
-          sudo apt install -y \
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 \
             python3-pip \
             python3-venv \
+            python3-dev \
+            build-essential \
             git \
             zip \
             unzip \
             openjdk-17-jdk \
             autoconf \
+            automake \
             libtool \
             pkg-config \
+            cmake \
+            libffi-dev \
+            libssl-dev \
+            libsqlite3-dev \
+            libbz2-dev \
+            libreadline-dev \
+            liblzma-dev \
             zlib1g-dev \
             libncurses5-dev \
             libncursesw5-dev \
-            libtinfo6 \
-            cmake
+            libtinfo6
 
-      - name: Install Buildozer
+      - name: Set up Python environment
         run: |
-          python3 -m pip install --user buildozer cython==0.29.33
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip setuptools wheel
+          .venv/bin/pip install buildozer cython==0.29.33
 
-      - name: Build APK
+      - name: Build Android APK
         working-directory: Digibound
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          buildozer android debug
+          ../../.venv/bin/buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Digibound-APK
           path: Digibound/bin/*.apk
+          if-no-files-found: error
+          retention-days: 14
