@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install --upgrade pip setuptools wheel
-          .venv/bin/pip install buildozer cython==0.29.33
+          .venv/bin/pip install buildozer cython==0.29.34
           .venv/bin/cython --version
 
       - name: Build Android APK
