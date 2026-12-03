@@ -6,7 +6,7 @@ source.dir = .
 source.include_exts = py,png,kv,json,xml
 source.exclude_dirs = tests,docs,bin,.github,.buildozer
 version = 1.0.0
-requirements = python3,kivy==2.3.0,pyjnius,android
+requirements = python3,kivy==2.3.2,pyjnius,android
 orientation = portrait
 fullscreen = 0
 icon.filename = %(source.dir)s/assets/icon.png
