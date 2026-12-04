@@ -30,7 +30,7 @@ android.permissions = QUERY_ALL_PACKAGES, REQUEST_INSTALL_PACKAGES, REQUEST_DELE
 # FileProvider (sharing) and apksig (signing clones).
 android.enable_androidx = True
 android.gradle_dependencies = androidx.core:core:1.9.0, com.android.tools.build:apksig:8.1.0
-android.extra_manifest_application_arguments = manifest/provider.xml
+android.extra_manifest_application_xml = manifest/provider.xml
 android.add_resources = res
 android.res_xml = res/xml/file_paths.xml
 
